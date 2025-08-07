@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.ts';
+
+/* Compatibility for Tailwind v4 border changes */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/* Base Theme Variables */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 142 35% 40%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --first: 222 47% 11%;
+    --second: 213 90% 92%;
+    --focus: 210 100% 95%;
+    --focus-light: 210 100% 98%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --disabled: 210 20% 90%;
+    --disabled-foreground: 210 15% 40%;
+    --disabled-stroke: 210 15% 40%;
+    --disabled-fill: 210 20% 90%;
+    --radius: 0.5rem;
+    /* --sidebar-background: 60, 33%, 98%; */
+    --sidebar-foreground: 0, 0%, 12%;
+    --sidebar-muted: 220 9% 48%;
+    --sidebar-active-indicator: 142 29% 41%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom properties for DesignSystem */
+    /* Page Colors */
+    --page-background: 60 25% 98%;
+
+    /* Default (Primary) Button */
+    --button-default-bg: 142 35% 40%;
+    --button-default-hover: 142 35% 46%;
+    --button-default-foreground: 0 0% 100%;
+    --button-default-border: 142 35% 32%;
+    --button-split-border: 97 70% 28%;
+
+    /* Outline Button */
+    --button-outline-border: 210 20% 80%;
+    --button-outline-hover-bg: 210 20% 97%;
+    --button-outline-foreground: 222 47% 11%;
+
+    /* Destructive Button */
+    --button-destructive-bg: 0 84% 60%;
+    --button-destructive-hover: 0 80% 50%;
+    --button-destructive-foreground: 0 0% 100%;
+
+    /* Link Button */
+    --button-link: 222 47% 11%;
+    --button-link-hover: 222 47% 11%;
+
+    /* Ghost Button */
+    --button-ghost-bg: 0 0% 100%;
+    --button-ghost-hover-bg: 210 20% 95%;
+    --button-ghost-foreground: 222 47% 11%;
+
+    /* Table Row Focus */
+    --table-focus-bg: 94 28% 93%;
+    --table-focus-light-bg: 75 29% 97%;
+    --table-expanded-bg: 45 100% 92%;
+    --table-expanded-accent: 45 100% 55%;
+    --table-expanded-border: 45 30% 85%;
+    --table-expanded-muted-bg: 45 100% 97%;
+    --table-expanded-footer-bg: 45 100% 96%;
+    --table-expanded-hover-bg: 45 100% 89%;
+
+    /* Table Header */
+    --table-header-bg: 75 18% 91%;
+    --table-header-fg: 75 16% 28%;
+
+    /* Sidebar */
+    --sidebar-background: 75 24% 94%;
+    --sidebar-hover-bg: 75 24% 88%; /* #F2F8F0 */
+    --sidebar-hover-fg: 222 47% 11%; /* Slightly darker than muted */
+    --sidebar-active-fg: 142 29% 41%; /* #4B8758 */
+
+    /* Icon Colors */
+    --icon-stroke: 97 35% 35%;
+    --icon-fill: 97 45% 85%;
+    --icon-muted-stroke: 97 12% 40%;
+    --icon-muted-fill: 97 35% 92%;
+
+    --icon-expanded-stroke: 42 25% 30%;
+    --icon-expanded-fill: 42 80% 85%;
+
+    /* Chip - Success */
+    --chip-success-bg: 132 44% 94%;
+    --chip-success-border: 132 43% 85%;
+    --chip-success-text: 132 30% 36%;
+
+    /* Chip - Warning */
+    --chip-warning-bg: 44 100% 94%;
+    --chip-warning-border: 44 96% 89%;
+    --chip-warning-text: 32 100% 33%;
+
+    /* Chip - Error */
+    --chip-error-bg: 0 85% 95%;
+    --chip-error-border: 0 85% 85%;
+    --chip-error-text: 0 65% 52%;
+
+    /* Chip - Info */
+    --chip-info-bg: 210 23% 95%;
+    --chip-info-border: 210 25% 88%;
+    --chip-info-text: 210 20% 38%;
+
+    /* Chip - Gray */
+    --chip-gray-bg: 75 12% 96%;
+    --chip-gray-border: 75 10% 88%;
+    --chip-gray-text: 75 5% 33%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --first: 323 100% 22%;
+    --second: 330 93% 86%;
+    --focus: 45 100% 93%;
+    --focus-light: 45 100% 97%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --table-expanded-bg: 45 80% 20%;
+    --table-expanded-muted-bg: 45 60% 10%;
+    --table-expanded-accent: 45 100% 50%;
+    --table-expanded-border: 45 20% 35%;
+
+    /* Custom properties for DesignSystem */
+    --color-primary: #60a5fa;
+    --color-accent: #4ade80;
+    --color-accent-alt: #818cf8;
+    --color-text: #f8fafc;
+    --color-bg: #0f172a;
+    --color-border: #334155;
+    --color-gray-light: #1e293b;
+  }
+}
+
+/* General base styles */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Disabled states */
+@layer base {
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply bg-disabled text-disabled-foreground cursor-not-allowed opacity-60;
+  }
+
+  button:disabled:has(svg) {
+    @apply bg-transparent;
+  }
+}

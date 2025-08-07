@@ -1,0 +1,60 @@
+/* Toast base */
+.Toastify__toast {
+  @apply rounded-lg shadow-lg border border-gray-200 bg-white;
+}
+
+/* Toast types */
+.Toastify__toast--success {
+  @apply bg-green-50 border-l-4 border-green-500;
+}
+
+.Toastify__toast--error {
+  @apply bg-red-50 border-l-4 border-red-500;
+}
+
+.Toastify__toast--warning {
+  @apply bg-yellow-50 border-l-4 border-yellow-500;
+}
+
+.Toastify__toast--info {
+  @apply bg-blue-50 border-l-4 border-blue-500;
+}
+
+/* Toast body */
+.Toastify__toast-body {
+  @apply font-medium text-sm leading-5 text-gray-800 px-3 py-2;
+}
+
+/* Close button */
+.Toastify__close-button {
+  @apply opacity-60 hover:opacity-100 transition-opacity text-gray-500;
+}
+
+/* Progress bar */
+.Toastify__progress-bar {
+  @apply h-1 rounded-b-lg;
+}
+
+/* Dark theme */
+.Toastify__toast-theme--dark {
+  @apply bg-gray-800 text-white border border-gray-700;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .Toastify__toast-container {
+    @apply w-full left-0 px-4 m-0;
+  }
+
+  .Toastify__toast-container--top-center,
+  .Toastify__toast-container--top-left,
+  .Toastify__toast-container--top-right {
+    @apply top-4;
+  }
+
+  .Toastify__toast-container--bottom-center,
+  .Toastify__toast-container--bottom-left,
+  .Toastify__toast-container--bottom-right {
+    @apply bottom-4;
+  }
+}
